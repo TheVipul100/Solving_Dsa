@@ -1,19 +1,20 @@
 class Solution {
-    public int subarraysDivByK(int[] arr, int k) {
-         int n = arr.length, answer = 0;
-        Map<Integer, Integer> prevCount = new HashMap<>();
-        int sum = 0;
+    public int subarraysDivByK(int[] nums, int k) {
+        int n = nums.length;
+        int prefixMod = 0, result = 0;
 
-        for (int i = 0; i < n; i++) 
-        {
-          sum = ((sum + arr[i]) % k + k) % k;
-                if (sum == 0)
-                      answer += 1;
+        // There are k mod groups 0...k-1.
+        int[] modGroups = new int[k];
+        modGroups[0] = 1;
 
-                 answer += prevCount.getOrDefault(sum, 0);
-
-                  prevCount.put(sum, prevCount.getOrDefault(sum, 0) + 1);
-              }
-              return answer;
+        for (int num: nums) {
+            // Take modulo twice to avoid negative remainders.
+            prefixMod = (prefixMod + num % k + k) % k;
+            // Add the count of subarrays that have the same remainder as the current
+            // one to cancel out the remainders.
+            result += modGroups[prefixMod];
+            modGroups[prefixMod]++;
+        }
+        return result;
     }
 }
