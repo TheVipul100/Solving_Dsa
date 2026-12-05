@@ -1,15 +1,14 @@
 class Solution {
     public String resultingString(String s) {
-        java.util.Stack<Character> st = new java.util.Stack<>();
-        for (char c : s.toCharArray()) {
-            if (!st.empty() &&
-                (Math.abs(st.peek() - c) == 1 || Math.abs(st.peek() - c) == 25))
-                st.pop();
+           char[] a = s.toCharArray();
+        int k = 0;
+        for (char c : a) {
+            if (k > 0 && (Math.abs(a[k - 1] - c) == 1 
+            || Math.abs(a[k - 1] - c) == 25))
+                k--;
             else
-                st.push(c);
+                a[k++] = c;
         }
-        StringBuilder ans = new StringBuilder();
-        while (!st.empty()) ans.append(st.pop());
-        return ans.reverse().toString();
+        return new String(a, 0, k);
     }
 }
