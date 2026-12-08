@@ -2,7 +2,6 @@ class Solution {
     public String removeOuterParentheses(String s) {
 
      StringBuilder sc = new StringBuilder();
-    //   char[] arr = s.toCharArray();
         int count=0;
        for(char c : s.toCharArray())
          { 
