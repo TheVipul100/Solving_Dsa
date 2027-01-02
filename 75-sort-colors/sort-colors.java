@@ -1,9 +1,9 @@
 class Solution {
     public void sortColors(int[] nums) {
         // Arrays.sort(nums);
-        int zeroCount = 0;
-        int oneCount = 0;
-        int twoCount = 0;
+        int zeroCount = 0; // red
+        int oneCount = 0; // white
+        int twoCount = 0; //blue
  
         // Count how many times each allowed value appears.
         for (int value : nums) {
@@ -17,24 +17,23 @@ class Solution {
             }
         }
  
-        int index = 0;
- 
-        // Write all zeroes first.
-        for (int count = 0; count < zeroCount; count++) {
-            nums[index] = 0;
-            index++;
-        }
- 
-        // Write all ones after the zeroes.
-        for (int count = 0; count < oneCount; count++) {
-            nums[index] = 1;
-            index++;
-        }
- 
-        // Write all twos at the end.
-        for (int count = 0; count < twoCount; count++) {
-            nums[index] = 2;
-            index++;
+        for (int i = 0; i<nums.length; i++)
+         {
+            if(zeroCount > 0)
+            {
+                nums[i] = 0;
+                zeroCount--;
+            }
+            else if(oneCount > 0)
+            {
+                nums[i] = 1;
+                oneCount --;
+            }
+            else
+            {
+                nums[i] = 2;
+                twoCount--;
+            }
         }
     }
 }
